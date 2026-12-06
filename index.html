@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm, credible personal portfolio for hiring managers at mission-driven orgs
+   IDEA a well-made printed portfolio folder: contents page, then tabbed sections
+   PICTURE home: three large section panels, each with its own drawn glyph (page, flow, bars)
+   COLOUR warm white ground, near-black ink, deep indigo lead, marigold accent for metrics
+   TYPE Newsreader headings + Inter text
+   LAYOUT laptop: intro band then three panels in a row; phone: stacked panels; sections use one 900px reading column */
+:root{color-scheme:light dark;
+--bg:light-dark(#faf7f2,#16171c);
+--surf:light-dark(#ffffff,#1f2027);
+--ink:light-dark(#1d1b18,#ecebe6);
+--mute:light-dark(#5d5a54,#a7a59f);
+--line:light-dark(#e6e0d6,#2f3039);
+--lead:light-dark(#2b3a67,#9fb0e6);
+--leadbg:light-dark(#2b3a67,#262f52);
+--acc:light-dark(#b9741a,#e8b25a);
+--accbg:light-dark(#fbefd9,#3a2f1c);
+--ph:light-dark(#f3eee5,#24252d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--lead)}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px)}
+h2{font-size:clamp(26px,3.2vw,34px)}
+h3{font-size:21px}
+p{margin:0 0 12px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(5vw,16px)}
+.col{max-width:900px}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;min-height:60px}
+.brand{font-family:Newsreader,Georgia,serif;font-size:20px;font-weight:600;color:var(--ink);text-decoration:none;margin-right:auto}
+nav.top a.nl{color:var(--mute);text-decoration:none;font-weight:500;font-size:15px;padding:10px 2px;border-bottom:2px solid transparent}
+nav.top a.nl:hover{color:var(--ink)}
+nav.top a.nl[aria-current=page]{color:var(--ink);border-color:var(--acc)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+.view{display:none;padding:clamp(28px,5vw,60px) 0 64px}
+.view.on{display:block}
+.intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:36px}
+.lede{font-size:18px;color:var(--mute);max-width:60ch;margin-top:14px}
+.facts{display:grid;gap:10px;border-left:2px solid var(--line);padding-left:20px;font-size:15px}
+.facts b{display:block;font-weight:600;color:var(--ink)}
+.facts span{color:var(--mute)}
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.panel{display:flex;flex-direction:column;background:var(--surf);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}
+.panel:hover{transform:translateY(-3px);border-color:var(--lead)}
+.panel svg{display:block;width:100%;height:190px;background:var(--leadbg)}
+.panel .pb{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.panel p{color:var(--mute);font-size:15px;margin:0}
+.panel .go{margin-top:auto;padding-top:8px;font-weight:600;color:var(--lead)}
+.ph{background:var(--ph);border:1px dashed var(--line);border-radius:6px;padding:1px 8px;color:var(--mute);font-style:normal}
+.note{font-size:14px;color:var(--mute);background:var(--accbg);border-radius:10px;padding:12px 16px;margin:18px 0 28px}
+.note b{color:var(--ink)}
+.sec{margin-top:40px}
+.sec>h2{margin-bottom:14px}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-end;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.contact{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--mute)}
+.job{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.job .when{color:var(--mute);font-size:15px;white-space:nowrap}
+.job h3{margin-bottom:4px}
+.job .org{color:var(--mute);margin-bottom:10px}
+.job ul{margin:0;padding-left:20px}
+.job li{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;padding:5px 12px;border-radius:999px;background:var(--surf);border:1px solid var(--line)}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.skills h3{font-size:17px;margin-bottom:10px;font-family:Inter,sans-serif}
+.cards{display:grid;gap:20px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px)}
+.tags{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute);margin-bottom:8px}
+.tags .now{color:var(--acc);font-weight:600}
+.card h3{font-size:24px;margin-bottom:4px}
+.tools{color:var(--mute);font-size:15px;margin-bottom:16px}
+.metric{display:flex;gap:14px;align-items:baseline;background:var(--accbg);border-radius:10px;padding:12px 16px;margin-bottom:18px}
+.metric b{font-family:Newsreader,Georgia,serif;font-size:30px;line-height:1;color:var(--acc);white-space:nowrap}
+.metric span{color:var(--ink);font-size:15px}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
+.grid4 h4{margin:0 0 4px;font-size:15px;font-weight:600;color:var(--lead)}
+.grid4 p{margin:0;font-size:15px;color:var(--mute)}
+.fig2{display:block;margin-top:20px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.fig2 img{display:block;width:100%;height:auto}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+.grid4 .wide{grid-column:1/-1}
+.flow{list-style:none;margin:20px 0 0;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);display:flex;flex-wrap:wrap;gap:10px 8px;align-items:stretch}
+.flow li{display:flex;align-items:center;gap:8px;flex:1 1 150px}
+.flow li div{flex:1;background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.35;height:100%}
+.flow li div b{display:block;color:var(--lead);font-size:13px;margin-bottom:2px}
+.flow li.qa div{background:var(--accbg);border-color:var(--acc)}
+.flow li:not(:last-child)::after{content:"→";color:var(--mute);font-weight:600}
+@media(max-width:600px){.flow{flex-direction:column}.flow li:not(:last-child)::after{content:"↓"}.flow li{flex:none;flex-direction:column;align-items:stretch;text-align:left}.flow li:not(:last-child)::after{align-self:center}}
+.flow.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:860px){.flow.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.flow.g4{display:flex}}
+.shot{margin-top:18px;height:150px;border-radius:10px;background:var(--ph);border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center;padding:12px}
+.back{display:inline-block;margin-top:36px;font-weight:600;text-decoration:none}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:14px}
+@media(max-width:860px){.panels{grid-template-columns:minmax(0,1fr)}.panel{flex-direction:row}.panel svg{width:38%;height:auto;min-height:170px}.intro{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.panel{flex-direction:column}.panel svg{width:100%;height:150px}.job{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.panel{transition:none}.panel:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#home">Your Name</a>
+    <a class="nl" href="#resume">Resume</a>
+    <a class="nl" href="#automation">Automation</a>
+    <a class="nl" href="#analytics">Analytics</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="intro">
+    <div>
+      <h1>I build automations and analytics that give small teams their time back.</h1>
+      <p class="lede">Placeholder summary: two sentences on who you are, the kind of organizations you serve, and the outcome you deliver. Final copy comes from your LinkedIn export.</p>
+    </div>
+    <div class="facts">
+      <div><b>Focus</b><span>Workflow automation · Data analytics · Reporting</span></div>
+      <div><b>Looking for</b><span class="ph">Role type, mission area</span></div>
+      <div><b>Based in</b><span class="ph">City · Remote / hybrid</span></div>
+    </div>
+  </div>
+
+  <div class="panels">
+    <a class="panel" href="#resume">
+      <svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect x="95" y="34" width="120" height="150" rx="6" fill="#1a2547"/>
+        <rect x="88" y="26" width="120" height="150" rx="6" fill="#f6f2ea"/>
+        <circle cx="114" cy="54" r="12" fill="#e0a43a"/>
+        <rect x="132" y="46" width="60" height="7" rx="3" fill="#2b3a67"/>
+        <rect x="132" y="58" width="40" height="5" rx="2.5" fill="#9aa3bd"/>
+        <g fill="#c9ccd8"><rect x="102" y="84" width="92" height="5" rx="2.5"/><rect x="102" y="96" width="80" height="5" rx="2.5"/><rect x="102" y="108" width="88" height="5" rx="2.5"/><rect x="102" y="128" width="92" height="5" rx="2.5"/><rect x="102" y="140" width="70" height="5" rx="2.5"/><rect x="102" y="152" width="84" height="5" rx="2.5"/></g>
+        <rect x="102" y="118" width="30" height="4" rx="2" fill="#e0a43a"/>
+      </svg>
+      <div class="pb"><h3>Resume</h3><p>Experience, skills and education in one scannable page.</p><span class="go">View resume →</span></div>
+    </a>
+    <a class="panel" href="#automation">
+      <svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g stroke="#9fb0e6" stroke-width="3" fill="none"><path d="M78 95 H128"/><path d="M172 95 C190 95 190 60 210 60"/><path d="M172 95 C190 95 190 130 210 130"/></g>
+        <rect x="34" y="73" width="44" height="44" rx="10" fill="#f6f2ea"/>
+        <path d="M46 88 h20 M46 96 h14 M46 104 h18" stroke="#2b3a67" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="150" cy="95" r="22" fill="#e0a43a"/>
+        <path d="M143 95 l5 5 l10 -11" stroke="#1d1b18" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="210" y="40" width="56" height="40" rx="9" fill="#f6f2ea"/><rect x="220" y="55" width="36" height="5" rx="2.5" fill="#2b3a67"/>
+        <rect x="210" y="110" width="56" height="40" rx="9" fill="#f6f2ea"/><rect x="220" y="125" width="28" height="5" rx="2.5" fill="#2b3a67"/>
+      </svg>
+      <div class="pb"><h3>Automation projects</h3><p>Workflows that removed manual work, with the hours or errors they saved.</p><span class="go">See automations →</span></div>
+    </a>
+    <a class="panel" href="#analytics">
+      <svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M50 160 H250" stroke="#6d7bab" stroke-width="2"/>
+        <g fill="#f6f2ea"><rect x="64" y="118" width="26" height="42" rx="3"/><rect x="102" y="96" width="26" height="64" rx="3"/><rect x="140" y="104" width="26" height="56" rx="3"/><rect x="178" y="74" width="26" height="86" rx="3"/></g>
+        <rect x="216" y="44" width="26" height="116" rx="3" fill="#e0a43a"/>
+        <path d="M77 108 L115 86 L153 92 L191 62 L229 34" stroke="#9fb0e6" stroke-width="3" fill="none"/>
+        <circle cx="229" cy="34" r="5" fill="#e0a43a"/>
+      </svg>
+      <div class="pb"><h3>Analytics projects</h3><p>Dashboards and analyses that changed a decision, and what changed.</p><span class="go">See analytics →</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section class="view" id="v-resume">
+  <div class="col">
+    <div class="rhead">
+      <div><h1>Your Name</h1><p class="lede" style="margin:8px 0 0">Headline from LinkedIn, e.g. role · specialty · sector</p></div>
+      <div class="contact"><a href="mailto:thequietjoinery@gmail.com">thequietjoinery@gmail.com</a><a href="https://www.linkedin.com/">LinkedIn</a><span class="ph">City</span></div>
+    </div>
+    <p class="note"><b>Placeholder.</b> Send your LinkedIn profile export (More → Save to PDF) and I'll fill every section below.</p>
+
+    <div class="sec"><h2>Summary</h2>
+      <p>Three to four lines: what you do, for whom, and your strongest proof point. Written in plain English, no buzzwords.</p>
+    </div>
+
+    <div class="sec"><h2>Experience</h2>
+      <div id="jobs"></div>
+    </div>
+
+    <div class="sec"><h2>Skills</h2>
+      <div class="skills" id="skills"></div>
+    </div>
+
+    <div class="sec"><h2>Education &amp; certifications</h2>
+      <div class="job"><div class="when">Year</div><div><h3>Degree or certification</h3><div class="org">Institution</div></div></div>
+      <div class="job"><div class="when">Year</div><div><h3>Certification</h3><div class="org">Issuer</div></div></div>
+    </div>
+    <a class="back" href="#home">← Back to overview</a>
+  </div>
+</section>
+
+<!-- AUTOMATION -->
+<section class="view" id="v-automation">
+  <div class="col">
+    <h1>Automation projects</h1>
+    <p class="lede">Each project: the problem, how I built it, the tools, and the measured result.</p>
+    <p class="note"><b>How I work with AI.</b> I design the process, the rules and the data model, and I build and test the workflows. The code in these projects is written by Claude from my specifications, then reviewed and debugged by me.</p>
+    <div class="cards" id="autoCards"></div>
+    <a class="back" href="#home">← Back to overview</a>
+  </div>
+</section>
+
+<!-- ANALYTICS -->
+<section class="view" id="v-analytics">
+  <div class="col">
+    <h1>Analytics projects</h1>
+    <p class="lede">Each project: the question, the data, the method, and the decision it informed.</p>
+    <p class="note"><b>About the data.</b> Personal projects use synthetic data (clearly labelled) or public data, never client data. The code is written by Claude from my specifications; I design the data model, questions and checks, and I build, test and debug.</p>
+    <div class="cards" id="anaCards"></div>
+    <a class="back" href="#home">← Back to overview</a>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">Your Name · <a href="mailto:thequietjoinery@gmail.com">thequietjoinery@gmail.com</a> · <a href="https://www.linkedin.com/">LinkedIn</a></div></footer>
+
+<script>
+{
+const jobs=[
+ {when:"20XX – Present",title:"Current role title",org:"Organization · Location",pts:["Achievement with a number: what you changed and the result.","Second achievement: scope, tools, outcome.","Third achievement tied to the mission of the org."]},
+ {when:"20XX – 20XX",title:"Previous role title",org:"Organization · Location",pts:["Achievement with a number.","Achievement with a number."]},
+ {when:"20XX – 20XX",title:"Earlier role title",org:"Organization · Location",pts:["Achievement with a number."]}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="when">${j.when}</div><div><h3>${j.title}</h3><div class="org">${j.org}</div><ul>${j.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div></div>`).join('');
+
+const skills=[
+ ["Automation",["Make","Zapier","n8n","Python","APIs & webhooks"]],
+ ["Data & analytics",["SQL","BigQuery","Looker Studio","Excel / Sheets","Zoho Analytics"]],
+ ["Systems",["HubSpot","Jira","Zoho Desk","Clay","Claude / LLMs"]]
+];
+document.getElementById('skills').innerHTML=skills.map(([h,l])=>`<div><h3>${h}</h3><div class="chips">${l.map(s=>`<span class="chip">${s}</span>`).join('')}</div></div>`).join('');
+
+const esc=t=>String(t??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+const card=c=>`<article class="card">
+ <div class="tags">${[c.role,c.org].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}${c.period?`<span class="${c.now?'now':''}">${esc(c.period)}</span>`:''}</div>
+ <h3>${esc(c.title)}</h3>
+ <div class="tools">Tools: ${esc(c.tools)}</div>
+ ${c.links?`<div class="tools">${c.links.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join(' · ')}</div>`:''}
+ <div class="metric"><b>${esc(c.metric)}</b><span>${esc(c.metricNote)}</span></div>
+ <div class="grid4">${c.fields.map(([k,v,w])=>`<div class="${w?'wide':''}"><h4>${esc(k)}</h4><p>${esc(v)}</p></div>`).join('')}</div>
+ ${c.flow?`<ol class="flow${c.flow.length>5?' g4':''}" aria-label="Workflow steps">${c.flow.map(([h,t,q])=>`<li class="${q?'qa':''}"><div><b>${esc(h)}</b>${esc(t)}</div></li>`).join('')}</ol><p class="cap">${esc(c.cap)}</p>`:c.img?`<a class="fig2" href="${c.img}" aria-label="Open full-size screenshot"><img src="${c.img}" alt="${esc(c.alt)}" loading="lazy"></a><p class="cap">${esc(c.cap)}</p>`:`<div class="shot">${esc(c.shot)}</div>`}
+</article>`;
+
+// Source: Portfolio Project Intake sheet, rows with Show on site = Yes, sorted by Order.
+const autos=[
+ {role:"Solo builder",org:"Personal project",period:"2026",title:"Two-way sync between Google Tasks and Notion",
+  tools:"n8n · Google Tasks API · Notion API · JavaScript · Claude",
+  metric:"2-way",metricNote:"Sync with no duplicates, even when a task moves to another Google list",
+  fields:[
+   ["Problem","I captured tasks in Google Tasks on my phone but planned my work in Notion. The two lists drifted apart, and copying tasks by hand caused duplicates and missed due dates.",1],
+   ["Approach","An n8n workflow pulls every Google task list and the Notion Tasks database. A JavaScript step compares them and picks one of four actions per task: create in Notion, create in Google, update Google or update Notion. A saved snapshot of the last synced state shows which side changed, with last-edited time as the tie-breaker. Tasks are matched by title, so moving a task between Google lists never creates a duplicate. New Google lists are added to a Notion lookup table automatically.",1],
+   ["Result","Titles, due dates and done status stay the same in both apps without manual copying. Built-in rules prevent common sync errors: tasks without a due date are skipped, deleted Google tasks are not recreated, completed tasks are not copied into Notion, and only pages marked Sync Enabled are synced."],
+   ["What I owned","Designed the sync rules and the Notion data model, and built and tested the n8n workflow. All code was written by Claude from my specifications; I reviewed, tested and debugged it."]
+  ],
+  img:"img/tasks-notion.png",alt:"n8n workflow canvas: triggers, Google Tasks and Notion reads, a merge, the matching code step, a switch with four branches, and the write-back nodes",
+  cap:"n8n workflow: read both apps, match tasks in code, then route each task to one of four write actions."},
+ {role:"Automation builder",org:"Client project",period:"",title:"Daily client KPI report: from inbox to Funnel.io with an automatic QA check",
+  tools:"Google Apps Script · Gmail · Google Drive · Funnel.io · Claude",
+  metric:"Daily",metricNote:"Report delivered with no manual steps, and only after it passes a data-accuracy check",
+  fields:[
+   ["Problem","A client emails a daily KPI report as an attachment, but it arrives at a different time each day. The file had to be found, saved, processed and passed on to Funnel.io by hand, with no check that the numbers stayed the same after processing.",1],
+   ["Approach","Apps Script searches the inbox for the client's daily report by sender and subject. When it finds the email, it saves the original attachment to a shared drive, processes the file and saves the processed version to a second folder. It then compares the original and processed data and writes a QA report into an email body. That email goes to a designated address that feeds Funnel.io, where the data is merged with other datasets. The processed file is attached only if the QA check confirms the data match. If the check fails, the email still goes out with the QA report but no file, so Funnel.io has nothing to load and the report shows what didn't match.",1],
+   ["Result","The report is archived, processed and delivered to Funnel.io every day without anyone watching the inbox. Because delivery depends on the QA check passing, data that doesn't match the original never reaches Funnel.io or the reports built on it."],
+   ["What I owned","Mapped the process and specified each step and the QA checks. All code was written by Claude from my specifications; I tested and deployed it."]
+  ],
+  flow:[["1 · Find","Search inbox for the client's daily report"],["2 · Archive","Save original attachment to shared drive"],["3 · Process","Transform the file; save to a second folder"],["4 · QA gate","Compare original vs. processed data; stop if they don't match",1],["5 · Deliver","Pass: email the QA report with the file to Funnel.io. Fail: send the QA report only, with no file to load"]],
+  cap:"Flow of the daily run. Step 4 blocks delivery when the data don't match. Client data is not shown."},
+ {role:"Solo builder",org:"Personal project (film development)",period:"2026",title:"Film Research Digest: weekly AI research agent with human approval",
+  tools:"ChatGPT Scheduled Tasks · web search · Google Sheets · Google Calendar · Gmail",
+  metric:"10 checks",metricNote:"Every opportunity is screened on eligibility, fit, cost, credibility, risk and five more criteria before it is added",
+  fields:[
+   ["Problem","Finding legitimate screenwriting competitions, labs, grants, producers and distributors for three film projects meant repeating the same research every week, checking each lead for fees and scams, and tracking deadlines by hand.",1],
+   ["Approach","Every Monday a ChatGPT scheduled task reads the Google Sheets tracker, researches new opportunities matched to each project's stage, and screens them against 10 criteria including eligibility, fees, credibility, reputation, risk and duplication. Qualified leads are appended as new rows with a blank approval status; existing rows are never edited. I mark each lead Approved, Monitor or Declined. Approved deadlines are synced to Google Calendar with a reminder 21 days ahead, and a weekly email digest lists new leads, upcoming deadlines and verified deadline changes. Each run ends with an audit of records, calendar changes, email delivery and errors.",1],
+   ["Result","Weekly research, screening and deadline tracking run without manual searching, and I only decide what to pursue. Tested: append-only writes, preservation of existing records, calendar event creation and updates, 21-day reminders and email delivery. Still to verify: a full end-to-end run after the latest changes and delivery to a second recipient."],
+   ["What I owned","Designed the workflow, the qualification criteria, the approval statuses and the safeguards (append-only writes, duplicate checks, end-of-run audit), wrote the instructions the agent follows with help from AI, and tested each component."]
+  ],
+  flow:[["1 · Trigger","Monday 9 AM scheduled task"],["2 · Read","Load tracker: records, approvals, notes"],["3 · Research","Search official sites, trade press and reviews"],["4 · Screen","10 checks incl. fees, credibility, risk, duplicates"],["5 · Append","Add new rows only; approval left blank"],["6 · Approve","I mark Approved, Monitor or Declined",1],["7 · Calendar","Sync approved deadlines; 21-day reminder"],["8 · Digest + audit","Weekly email, then verify every change"]],
+  cap:"Weekly run. Step 6 is the human decision: the agent researches and tracks, but never applies or contacts anyone."}
+];
+document.getElementById('autoCards').innerHTML=autos.map(card).join('');
+
+const anaF=[["Question","The business or program question that needed an answer."],["Data sources","Where the data came from and roughly how much."],["Method","Analysis approach, model or dashboard design."],["Key finding","The main insight in one sentence."],["Decision impact","What the team did differently because of it.",1]];
+const anas=[
+ {role:"Data engineer & analyst",org:"Personal project · fictional nonprofit, synthetic data",period:"2026",title:"Nonprofit program data pipeline: CRM to BigQuery to a daily dashboard",
+  tools:"Salesforce NPSP · Python · BigQuery · Dataform (SQL) · GitHub Actions · Workload Identity Federation · Gmail SMTP · Chart.js · GitHub Pages · Claude",
+  links:[["Live dashboard","https://thequietjoinery-afk.github.io/nonprofit-data-pipeline/"],["Code on GitHub","https://github.com/thequietjoinery-afk/nonprofit-data-pipeline"]],
+  metric:"4 → 1",metricNote:"Four data sources joined into one dashboard that refreshes and checks itself every day, with no manual steps",
+  fields:[
+   ["Question","Is a workforce nonprofit (Lanternfield Workforce Collective, fictional) reaching the people it promised, are participants improving, are grants on pace, and how tight is the job market at each site?",1],
+   ["Data sources","Synthetic CRM data in Salesforce NPSP (participants, program sites, enrollments, funders, grants) and a synthetic pre/post survey, joined with real BLS state unemployment and real USAspending federal workforce (WIOA) grants."],
+   ["Method","A daily GitHub Actions job extracts with Python and MERGEs into partitioned, clustered BigQuery tables; Dataform builds staging views and marts; 8 data-quality checks are logged and emailed; marts export to a dashboard with program, state, cohort and date filters and a comparison period."],
+   ["Key finding","The dashboard surfaces the patterns planted in the synthetic data: Digital Skills enrolling below target, evening cohorts gaining less and dropping out more, one grant overspending, one behind on deliverables, and 3 data-quality failures (duplicates, missing dates, orphan surveys)."],
+   ["What I owned","Chose the questions, data model and quality checks, set up Salesforce, BigQuery, keyless auth and the daily schedule, and tested every step. All code was written by Claude from my specifications; I reviewed, ran and debugged it."],
+   ["Decision impact","Built so a program director can spot under-enrolled sites and at-risk grants every week instead of in year-end reports. No real decisions yet: the data is synthetic.",1]
+  ],
+  flow:[["1 · Generate","Daily synthetic activity in Salesforce NPSP + survey"],["2 · Extract","Python pulls Salesforce, BLS and USAspending APIs"],["3 · Load","MERGE into BigQuery raw tables"],["4 · Transform","Dataform: staging views → marts"],["5 · QA","8 checks logged; email sent every day",1],["6 · Publish","Marts exported to the public dashboard"]],
+  cap:"Daily run on GitHub Actions. Step 5 reports problems rather than hiding them: 3 planted issues are visible on the dashboard."},
+ {role:"Personal project",org:"Public dataset",period:"20XX",title:"Analytics project title",tools:"e.g. Python · pandas · Tableau Public",metric:"Key finding",metricNote:"One-line insight",shot:"Dashboard view or anonymized chart",fields:anaF}
+];
+document.getElementById('anaCards').innerHTML=anas.map(card).join('');
+
+const views=['home','resume','automation','analytics'];
+const show=()=>{
+ const h=location.hash.slice(1);
+ const v=views.includes(h)?h:'home';
+ views.forEach(n=>document.getElementById('v-'+n).classList.toggle('on',n===v));
+ document.querySelectorAll('nav.top a.nl').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ window.scrollTo(0,0);
+};
+window.addEventListener('hashchange',show);
+show();
+}
+</script>
+</body>
+</html>
