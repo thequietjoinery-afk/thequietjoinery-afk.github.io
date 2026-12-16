@@ -159,7 +159,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-si
         <rect x="210" y="40" width="56" height="40" rx="9" fill="#f6f2ea"/><rect x="220" y="55" width="36" height="5" rx="2.5" fill="#2b3a67"/>
         <rect x="210" y="110" width="56" height="40" rx="9" fill="#f6f2ea"/><rect x="220" y="125" width="28" height="5" rx="2.5" fill="#2b3a67"/>
       </svg>
-      <div class="pb"><h3>Automation projects</h3><p>Workflows that removed manual work, with the hours or errors they saved.</p><span class="go">See automations →</span></div>
+      <div class="pb"><h3>Automation projects</h3><p>Workflows that removed manual work, and what each one replaced.</p><span class="go">See automations →</span></div>
     </a>
     <a class="panel" href="#analytics">
       <svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -169,7 +169,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-si
         <path d="M77 108 L115 86 L153 92 L191 62 L229 34" stroke="#9fb0e6" stroke-width="3" fill="none"/>
         <circle cx="229" cy="34" r="5" fill="#e0a43a"/>
       </svg>
-      <div class="pb"><h3>Analytics projects</h3><p>Dashboards and analyses that changed a decision, and what changed.</p><span class="go">See analytics →</span></div>
+      <div class="pb"><h3>Analytics projects</h3><p>Dashboards and data pipelines: the question, the data and what they show.</p><span class="go">See analytics →</span></div>
     </a>
   </div>
 </section>
@@ -216,8 +216,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-si
 <section class="view" id="v-automation">
   <div class="col">
     <h1>Automation projects</h1>
-    <p class="lede">Each project: the problem, how I built it, the tools, and the measured result.</p>
-    <p class="note"><b>How I work with AI.</b> I design the process, the rules and the data model, and I build and test the workflows. The code in these projects is written by Claude from my specifications, then reviewed and debugged by me.</p>
+    <p class="lede">Each project: the problem, how I built it, the tools, and the result.</p>
+    <p class="note"><b>How I work with AI.</b> I design the process, the rules and the data model, and I build and test the workflows. Where a project uses code, Claude wrote it from my specifications, and I reviewed, tested and debugged it. The Film Research Digest runs on instructions I wrote for a ChatGPT scheduled task.</p>
     <div class="cards" id="autoCards"></div>
     <a class="back" href="#home">← Back to overview</a>
   </div>
@@ -227,7 +227,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-si
 <section class="view" id="v-analytics">
   <div class="col">
     <h1>Analytics projects</h1>
-    <p class="lede">Each project: the question, the data, the method, and the decision it informed.</p>
+    <p class="lede">Each project: the question, the data, the method, and what it shows.</p>
     <p class="note"><b>About the data.</b> Personal projects use synthetic data (clearly labelled) or public data, never client data. The code is written by Claude from my specifications; I design the data model, questions and checks, and I build, test and debug.</p>
     <div class="cards" id="anaCards"></div>
     <a class="back" href="#home">← Back to overview</a>
@@ -318,7 +318,7 @@ const autos=[
   metric:"2-way",metricNote:"Sync with no duplicates, even when a task moves to another Google list",
   fields:[
    ["Problem","I captured tasks in Google Tasks on my phone but planned my work in Notion. The two lists drifted apart, and copying tasks by hand caused duplicates and missed due dates.",1],
-   ["Approach","An n8n workflow pulls every Google task list and the Notion Tasks database. A JavaScript step compares them and picks one of four actions per task: create in Notion, create in Google, update Google or update Notion. A saved snapshot of the last synced state shows which side changed, with last-edited time as the tie-breaker. Tasks are matched by title, so moving a task between Google lists never creates a duplicate. New Google lists are added to a Notion lookup table automatically.",1],
+   ["Approach","An n8n workflow runs every 15 minutes and pulls every Google task list and the Notion Tasks database. A JavaScript step compares them and picks one of four actions per task: create in Notion, create in Google, update Google or update Notion. A saved snapshot of the last synced state shows which side changed, with last-edited time as the tie-breaker. Tasks are matched by title, so moving a task between Google lists never creates a duplicate. New Google lists are added to a Notion lookup table automatically.",1],
    ["Result","Titles, due dates and done status stay the same in both apps without manual copying. Built-in rules prevent common sync errors: tasks without a due date are skipped, deleted Google tasks are not recreated, completed tasks are not copied into Notion, and only pages marked Sync Enabled are synced."],
    ["What I owned","Designed the sync rules and the Notion data model, and built and tested the n8n workflow. All code was written by Claude from my specifications; I reviewed, tested and debugged it."]
   ],
@@ -329,7 +329,7 @@ const autos=[
   metric:"Daily",metricNote:"Report delivered with no manual steps, and only after it passes a data-accuracy check",
   fields:[
    ["Problem","A client emails a daily KPI report as an attachment, but it arrives at a different time each day. The file had to be found, saved, processed and passed on to Funnel.io by hand, with no check that the numbers stayed the same after processing.",1],
-   ["Approach","Apps Script searches the inbox for the client's daily report by sender and subject. When it finds the email, it saves the original attachment to a shared drive, processes the file and saves the processed version to a second folder. It then compares the original and processed data and writes a QA report into an email body. That email goes to a designated address that feeds Funnel.io, where the data is merged with other datasets. The processed file is attached only if the QA check confirms the data match. If the check fails, the email still goes out with the QA report but no file, so Funnel.io has nothing to load and the report shows what didn't match.",1],
+   ["Approach","Every 15 minutes, Apps Script searches the inbox for the client's daily report by sender and subject. When it finds the email, it saves the original attachment to a shared drive, processes the file and saves the processed version to a second folder. It then compares the original and processed data and writes a QA report into an email body. That email goes to a designated address that feeds Funnel.io, where the data is merged with other datasets. The processed file is attached only if the QA check confirms the data match. If the check fails, the email still goes out with the QA report but no file, so Funnel.io has nothing to load and the report shows what didn't match.",1],
    ["Result","The report is archived, processed and delivered to Funnel.io every day without anyone watching the inbox. Because delivery depends on the QA check passing, data that doesn't match the original never reaches Funnel.io or the reports built on it."],
    ["What I owned","Mapped the process and specified each step and the QA checks. All code was written by Claude from my specifications; I tested and deployed it."]
   ],
@@ -351,7 +351,7 @@ document.getElementById('autoCards').innerHTML=autos.map(card).join('');
 
 const anaF=[["Question","The business or program question that needed an answer."],["Data sources","Where the data came from and roughly how much."],["Method","Analysis approach, model or dashboard design."],["Key finding","The main insight in one sentence."],["Decision impact","What the team did differently because of it.",1]];
 const anas=[
- {role:"Data engineer & analyst",org:"Personal project · fictional nonprofit, synthetic data",period:"2026",title:"Nonprofit program data pipeline: CRM to BigQuery to a daily dashboard",
+ {role:"Solo builder",org:"Personal project · fictional nonprofit, synthetic data",period:"2026",title:"Nonprofit program data pipeline: CRM to BigQuery to a daily dashboard",
   tools:"Salesforce NPSP · Python · BigQuery · Dataform (SQL) · GitHub Actions · Workload Identity Federation · Gmail SMTP · Chart.js · GitHub Pages · Claude",
   links:[["Live dashboard","https://thequietjoinery-afk.github.io/nonprofit-data-pipeline/"],["Code on GitHub","https://github.com/thequietjoinery-afk/nonprofit-data-pipeline"]],
   metric:"4 → 1",metricNote:"Four data sources joined into one dashboard that refreshes and checks itself every day, with no manual steps",
@@ -364,8 +364,7 @@ const anas=[
    ["Decision impact","Built so a program director can spot under-enrolled sites and at-risk grants every week instead of in year-end reports. No real decisions yet: the data is synthetic.",1]
   ],
   flow:[["1 · Generate","Daily synthetic activity in Salesforce NPSP + survey"],["2 · Extract","Python pulls Salesforce, BLS and USAspending APIs"],["3 · Load","MERGE into BigQuery raw tables"],["4 · Transform","Dataform: staging views → marts"],["5 · QA","8 checks logged; email sent every day",1],["6 · Publish","Marts exported to the public dashboard"]],
-  cap:"Daily run on GitHub Actions. Step 5 reports problems rather than hiding them: 3 planted issues are visible on the dashboard."},
- {role:"Personal project",org:"Public dataset",period:"20XX",title:"Analytics project title",tools:"e.g. Python · pandas · Tableau Public",metric:"Key finding",metricNote:"One-line insight",shot:"Dashboard view or anonymized chart",fields:anaF}
+  cap:"Daily run on GitHub Actions. Step 5 reports problems rather than hiding them: 3 planted issues are visible on the dashboard."}
 ];
 document.getElementById('anaCards').innerHTML=anas.map(card).join('');
 
